@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package yRpc_header;
+
+// 这个是rpc请求头 但并不是一个完整的自定义协议格式 完成的格式应该前面加上一个size(yRpcHeader) 然后yRpcHeader后面再接上对应的参数
+message yRpcHeader{
+    bytes server_name = 1;
+    bytes method_name = 2;
+    int32 args_size = 3;
+}

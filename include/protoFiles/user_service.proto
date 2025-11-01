@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package user_service; // 用户服务：用于用于登录、注册等权限远程调用
+
+option cc_generic_services=true; // 可以直接通过protoc生成rpc对应的类
+
+message ResultCode{
+    int32 errcode = 1;
+    bytes errmsg = 2;
+}
+
+// 服务器当中的方法参数是单独存放的 另外的RPC头格式是另外设置的
+message LoginRequest{
+    bytes user_name = 1;
+    bytes password = 2;
+}
+
+message LoginResponse{
+    bool is_success = 1;
+    ResultCode result_msg = 2;
+}
+
+service UserService{
+    rpc Login (LoginRequest) returns (LoginResponse);
+}

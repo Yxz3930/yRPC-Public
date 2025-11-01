@@ -1,0 +1,7 @@
+.vscode/
+build/
+lib/
+logs/
+output/
+ServerClient/output
+test/output
